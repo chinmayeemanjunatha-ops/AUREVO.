@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Choose Us | AUREVO</title>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111820;
+            color: #F2F0EA;
+            line-height: 1.7;
+        }
+
+        header {
+            background: #080d12;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #303943;
+        }
+
+        .logo { color: #C5A46D; font-size: 27px; font-weight: bold; letter-spacing: 3px; }
+
+        nav a {
+            color: #F2F0EA;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover { color: #C5A46D; }
+
+        .hero {
+            text-align: center;
+            padding: 85px 10%;
+            background: linear-gradient(135deg, #202B35, #111820);
+        }
+
+        .hero h1 { color: #C5A46D; font-size: 42px; margin-bottom: 15px; }
+        .hero p { color: #ccc; }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 60px 25px;
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #C5A46D;
+            margin-bottom: 35px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .feature {
+            background: #202B35;
+            padding: 28px;
+            border: 1px solid #3a4249;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            border-color: #C5A46D;
+        }
+
+        .feature h3 { color: #C5A46D; margin-bottom: 12px; }
+        .feature p { color: #c5c9cc; }
+
+        .bottom {
+            text-align: center;
+            padding: 45px 20px;
+            background: #202B35;
+        }
+
+        .bottom h2 { color: #C5A46D; margin-bottom: 12px; }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 27px;
+            background: #C5A46D;
+            color: #111820;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #080d12;
+            text-align: center;
+            padding: 22px;
+            color: #aaa;
+        }
+
+        @media(max-width: 650px) {
+            header { justify-content: center; }
+            nav { text-align: center; }
+            nav a { display: inline-block; margin: 7px; }
+            .hero h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AUREVO</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="vehicles.html">Vehicles</a>
+        <a href="about.html">About</a>
+        <a href="why-choose-us.html">Why Choose Us</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Why Choose AUREVO?</h1>
+    <p>A smarter and simpler way to rent your preferred vehicle.</p>
+</section>
+
+<section class="container">
+    <h2>What Makes Us Different?</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>01. Affordable Pricing</h3>
+            <p>Explore vehicles with clear hourly rental rates.</p>
+        </div>
+
+        <div class="feature">
+            <h3>02. Multiple Choices</h3>
+            <p>Choose from cars, bikes, scooters and trucks.</p>
+        </div>
+
+        <div class="feature">
+            <h3>03. Easy Booking</h3>
+            <p>View vehicle details and complete your booking through a simple process.</p>
+        </div>
+
+        <div class="feature">
+            <h3>04. Flexible Duration</h3>
+            <p>Select a rental duration that matches your requirements.</p>
+        </div>
+
+        <div class="feature">
+            <h3>05. Simple Experience</h3>
+            <p>Enjoy a clean and easy-to-use website without unnecessary complications.</p>
+        </div>
+
+        <div class="feature">
+            <h3>06. Customer Support</h3>
+            <p>Use our contact page to send questions or enquiries.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="bottom">
+    <h2>Ready to Find Your Ride?</h2>
+    <p>Explore our vehicle collection and choose what suits your journey.</p>
+    <a href="vehicles.html" class="btn">Explore Vehicles</a>
+</section>
+
+<footer>
+    © 2026 AUREVO. Your Journey. Your Way.
+</footer>
+
+</body>
+</html>

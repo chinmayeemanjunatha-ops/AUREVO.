@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | AUREVO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #111820;
+            color: #F2F0EA;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #080d12;
+            padding: 22px 8%;
+            border-bottom: 1px solid #303943;
+        }
+
+        .logo {
+            color: #C5A46D;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: #202B35;
+            border: 1px solid #3a4249;
+            border-radius: 12px;
+            padding: 35px;
+        }
+
+        h1 {
+            color: #C5A46D;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b9bec3;
+            margin-bottom: 30px;
+        }
+
+        .summary {
+            background: #111820;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .summary h2 {
+            color: #C5A46D;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 9px 0;
+            border-bottom: 1px solid #303943;
+        }
+
+        .detail span:first-child {
+            color: #b9bec3;
+        }
+
+        .detail span:last-child {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .total {
+            color: #C5A46D;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            padding-top: 18px;
+        }
+
+        h2.method-title {
+            color: #C5A46D;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .method {
+            background: #111820;
+            border: 1px solid #46515a;
+            border-radius: 7px;
+            padding: 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .method input {
+            margin-right: 10px;
+            accent-color: #C5A46D;
+        }
+
+        .method label {
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 6px;
+            background: #C5A46D;
+            color: #111820;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #dfbd83;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #status {
+            text-align: center;
+            margin-top: 18px;
+            color: #e0c58f;
+        }
+
+        .note {
+            color: #aeb5bb;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AUREVO</div>
+</header>
+
+<div class="container">
+    <div class="card">
+
+        <h1>Booking Summary</h1>
+        <p class="subtitle">Review your details before confirming.</p>
+
+        <div class="summary">
+            <h2>Your Booking</h2>
+
+            <div class="detail">
+                <span>Customer</span>
+                <span id="customer">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Phone</span>
+                <span id="phone">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Vehicle</span>
+                <span id="vehicle">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Category</span>
+                <span id="category">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Pickup Date</span>
+                <span id="date">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Pickup Time</span>
+                <span id="time">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Duration</span>
+                <span id="duration">-</span>
+            </div>
+
+            <div class="detail">
+                <span>Hourly Rate</span>
+                <span id="rate">-</span>
+            </div>
+
+            <div class="detail total">
+                <span>Total Amount</span>
+                <span id="total">-</span>
+            </div>
+        </div>
+
+        <h2 class="method-title">Select Payment Method</h2>
+
+        <div class="method">
+            <label>
+                <input type="radio" name="payment" value="UPI" required>
+                UPI (Demo)
+            </label>
+        </div>
+
+        <div class="method">
+            <label>
+                <input type="radio" name="payment" value="Card">
+                Debit / Credit Card (Demo)
+            </label>
+        </div>
+
+        <div class="method">
+            <label>
+                <input type="radio" name="payment" value="Cash">
+                Cash (Demo)
+            </label>
+        </div>
+
+        <button id="confirmBtn" type="button" onclick="confirmBooking()">
+            Confirm Booking
+        </button>
+
+        <p id="status"></p>
+
+        <p class="note">
+            This is a student project demonstration.
+            No real payment will be collected or processed.
+        </p>
+
+    </div>
+</div>
+
+<script>
+    const booking = JSON.parse(
+        sessionStorage.getItem("aurevoBooking") || "null"
+    );
+
+    const statusText = document.getElementById("status");
+    const confirmBtn = document.getElementById("confirmBtn");
+
+    function showValue(id, value) {
+        document.getElementById(id).textContent = value || "-";
+    }
+
+    if (!booking) {
+        statusText.textContent =
+            "Booking details not found. Please start a new booking.";
+
+        confirmBtn.disabled = true;
+    } else {
+        showValue("customer", booking.customerName);
+        showValue("phone", booking.phone);
+        showValue("vehicle", booking.vehicle);
+        showValue("category", booking.category);
+        showValue("date", booking.pickupDate);
+        showValue("time", booking.pickupTime);
+        showValue("duration", booking.duration + " hours");
+
+        showValue(
+            "rate",
+            "₹" + Number(booking.price).toFixed(2) + " / hour"
+        );
+
+        showValue(
+            "total",
+            "₹" + Number(booking.total).toFixed(2)
+        );
+    }
+
+    async function confirmBooking() {
+
+        if (!booking) {
+            statusText.textContent = "Booking information is missing.";
+            return;
+        }
+
+        const selectedPayment = document.querySelector(
+            'input[name="payment"]:checked'
+        );
+
+        if (!selectedPayment) {
+            statusText.textContent = "Please select a payment method.";
+            return;
+        }
+
+        const bookingId = booking.bookingId ||
+            "AUR" + Date.now();
+
+        const bookingData = {
+            booking_id: bookingId,
+            customer_name: booking.customerName,
+            phone: booking.phone,
+            vehicle_name: booking.vehicle,
+            category: booking.category,
+            hourly_rate: Number(booking.price),
+            pickup_date: booking.pickupDate,
+            pickup_time: booking.pickupTime,
+            duration_hours: Number(booking.duration),
+            total_amount: Number(booking.total),
+            payment_method: selectedPayment.value
+        };
+
+        const requiredFields = [
+            bookingData.booking_id,
+            bookingData.customer_name,
+            bookingData.phone,
+            bookingData.vehicle_name,
+            bookingData.category,
+            bookingData.pickup_date,
+            bookingData.pickup_time
+        ];
+
+        if (
+            requiredFields.some(value => !value) ||
+            !Number.isFinite(bookingData.hourly_rate) ||
+            bookingData.hourly_rate <= 0 ||
+            !Number.isInteger(bookingData.duration_hours) ||
+            bookingData.duration_hours <= 0 ||
+            !Number.isFinite(bookingData.total_amount) ||
+            bookingData.total_amount <= 0
+        ) {
+            statusText.textContent =
+                "Some booking details are invalid. Please book again.";
+
+            return;
+        }
+
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Saving Booking...";
+        statusText.textContent = "Connecting to AUREVO server...";
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/bookings",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bookingData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "Unable to save booking."
+                );
+            }
+
+            booking.bookingId = result.bookingId;
+            booking.paymentMethod = selectedPayment.value;
+            booking.bookingStatus = "Confirmed";
+
+            sessionStorage.setItem(
+                "aurevoBooking",
+                JSON.stringify(booking)
+            );
+
+            window.location.href = "thank-you.html";
+
+        } catch (error) {
+            console.error("Booking error:", error);
+
+            statusText.textContent =
+                error.message || "Could not connect to the server.";
+
+            confirmBtn.disabled = false;
+            confirmBtn.textContent = "Try Again";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREVO | Booking Confirmed</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111820;
+            color: #F2F0EA;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #080D12;
+            padding: 22px 7%;
+            border-bottom: 1px solid #303943;
+        }
+
+        .logo {
+            color: #C5A46D;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .confirmation {
+            max-width: 750px;
+            margin: 65px auto;
+            padding: 35px;
+            background: #202B35;
+            border: 1px solid #35414C;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .checkmark {
+            width: 75px;
+            height: 75px;
+            border: 2px solid #C5A46D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #C5A46D;
+            font-size: 38px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #AEB7C0;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .booking-id {
+            background: #111820;
+            border: 1px solid #C5A46D;
+            padding: 18px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+        }
+
+        .booking-id span {
+            display: block;
+            color: #AEB7C0;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .booking-id strong {
+            color: #C5A46D;
+            font-size: 23px;
+            letter-spacing: 2px;
+        }
+
+        .details {
+            text-align: left;
+            background: #111820;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .details h2 {
+            color: #C5A46D;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #303943;
+            font-size: 14px;
+        }
+
+        .detail-row span:last-child {
+            color: #C5A46D;
+            text-align: right;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+            color: #C5A46D;
+            margin-top: 18px;
+            text-align: right;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 14px 30px;
+            background: #C5A46D;
+            color: #111820;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .message {
+            color: #AEB7C0;
+            margin-top: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #080D12;
+            color: #929DA7;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .confirmation {
+                margin: 30px 15px;
+                padding: 22px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">AUREVO</a>
+</header>
+
+<main class="confirmation" id="confirmation">
+
+    <div class="checkmark">✓</div>
+
+    <h1>Booking Confirmed!</h1>
+
+    <p class="subtitle">
+        Thank you for choosing AUREVO.
+        Your demo booking has been successfully confirmed.
+    </p>
+
+    <div class="booking-id">
+        <span>Your Booking ID</span>
+        <strong id="bookingId">-</strong>
+    </div>
+
+    <div class="details">
+
+        <h2>Booking Details</h2>
+
+        <div class="detail-row">
+            <span>Customer Name</span>
+            <span id="customerName">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Vehicle</span>
+            <span id="vehicle">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Category</span>
+            <span id="category">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Pickup Date</span>
+            <span id="pickupDate">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Pickup Time</span>
+            <span id="pickupTime">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Duration</span>
+            <span id="duration">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Hourly Rate</span>
+            <span id="hourlyRate">-</span>
+        </div>
+
+        <div class="detail-row">
+            <span>Payment Method</span>
+            <span id="paymentMethod">-</span>
+        </div>
+
+        <div class="total">
+            Total: <span id="totalAmount">₹0</span>
+        </div>
+
+    </div>
+
+    <a href="index.html" class="home-button">
+        Back to Homepage
+    </a>
+
+    <p class="message">
+        This is a college project demonstration.
+        No actual payment or vehicle reservation has been processed.
+    </p>
+
+</main>
+
+<footer>
+    © 2026 AUREVO. Your Journey. Your Way.
+</footer>
+
+<script>
+    const bookingText = sessionStorage.getItem("aurevoBooking");
+
+    const confirmation = document.getElementById("confirmation");
+
+    if (!bookingText) {
+
+        confirmation.innerHTML = `
+            <h1>Booking Details Not Found</h1>
+            <p style="margin:20px 0;color:#AEB7C0;">
+                Please complete the booking process first.
+            </p>
+            <a href="vehicles.html" class="home-button">
+                Explore Vehicles
+            </a>
+        `;
+
+    } else {
+
+        try {
+
+            const booking = JSON.parse(bookingText);
+
+            const price = Number(booking.price);
+            const duration = Number(booking.duration);
+            const total = Number(booking.total);
+
+            const expectedTotal = price * duration;
+
+            if (
+                !booking.bookingId ||
+                booking.bookingStatus !== "Confirmed" ||
+                !booking.customerName ||
+                !booking.vehicle ||
+                !booking.category ||
+                !booking.pickupDate ||
+                !booking.pickupTime ||
+                !booking.paymentMethod ||
+                !Number.isFinite(price) ||
+                price <= 0 ||
+                !Number.isInteger(duration) ||
+                duration <= 0 ||
+                !Number.isFinite(total) ||
+                Math.abs(total - expectedTotal) > 0.01
+            ) {
+                throw new Error("Invalid booking details");
+            }
+
+            document.getElementById("bookingId").textContent =
+                booking.bookingId;
+
+            document.getElementById("customerName").textContent =
+                booking.customerName;
+
+            document.getElementById("vehicle").textContent =
+                booking.vehicle;
+
+            document.getElementById("category").textContent =
+                booking.category;
+
+            document.getElementById("pickupDate").textContent =
+                booking.pickupDate;
+
+            document.getElementById("pickupTime").textContent =
+                booking.pickupTime;
+
+            document.getElementById("duration").textContent =
+                duration + " hours";
+
+            document.getElementById("hourlyRate").textContent =
+                "₹" + price.toFixed(2) + " / hour";
+
+            document.getElementById("paymentMethod").textContent =
+                booking.paymentMethod;
+
+            document.getElementById("totalAmount").textContent =
+                "₹" + total.toLocaleString("en-IN");
+
+        } catch (error) {
+
+            console.error(error);
+
+            confirmation.innerHTML = `
+                <h1>Invalid Booking Details</h1>
+                <p style="margin:20px 0;color:#AEB7C0;">
+                    Please complete a new booking.
+                </p>
+                <a href="vehicles.html" class="home-button">
+                    Explore Vehicles
+                </a>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>

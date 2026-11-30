@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUREVO | Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111820;
+    color: #F2F0EA;
+    font-family: Arial, sans-serif;
+    padding: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #C5A46D;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 8px;
+}
+
+button, select, input {
+    padding: 11px 15px;
+    border-radius: 5px;
+    border: none;
+    font-size: 14px;
+}
+
+button {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.refresh {
+    background: #C5A46D;
+    color: #111820;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card, .section {
+    background: #202B35;
+    padding: 23px;
+    border: 1px solid #46515b;
+    border-radius: 10px;
+}
+
+.stat-card p {
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.stat-card h2 {
+    color: #C5A46D;
+    font-size: 28px;
+}
+
+.section h2 {
+    color: #C5A46D;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 220px;
+    background: #111820;
+    color: white;
+    border: 1px solid #59636c;
+}
+
+.filters select {
+    background: #111820;
+    color: white;
+    border: 1px solid #59636c;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1100px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #46515b;
+}
+
+th {
+    color: #C5A46D;
+}
+
+.confirmed {
+    color: #9ed6a5;
+    font-weight: bold;
+}
+
+.cancelled {
+    color: #ff8888;
+    font-weight: bold;
+}
+
+.cancel {
+    background: #8e3b3b;
+    color: white;
+}
+
+.cancel:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+
+#message {
+    color: #C5A46D;
+    margin-bottom: 15px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>AUREVO</h1>
+        <p class="subtitle">Admin Dashboard | Booking Management</p>
+    </div>
+
+    <button class="refresh" onclick="loadBookings()">
+        Refresh
+    </button>
+</header>
+
+<div class="stats">
+
+    <div class="stat-card">
+        <p>Total Bookings</p>
+        <h2 id="totalBookings">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Confirmed Bookings</p>
+        <h2 id="confirmedBookings">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Cancelled Bookings</p>
+        <h2 id="cancelledBookings">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Confirmed Booking Value</p>
+        <h2 id="totalRevenue">₹0</h2>
+    </div>
+
+</div>
+
+<div class="section">
+
+    <h2>Customer Bookings</h2>
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Booking ID or Customer Name..."
+            oninput="displayBookings()"
+        >
+
+        <select id="statusFilter" onchange="displayBookings()">
+            <option value="All">All Bookings</option>
+            <option value="Confirmed">Confirmed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+    </div>
+
+    <p id="message">Loading bookings...</p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Vehicle</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Duration</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="bookingTable"></tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+let allBookings = [];
+
+async function loadBookings() {
+
+    const message = document.getElementById("message");
+
+    message.textContent = "Loading bookings...";
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/bookings"
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !Array.isArray(result)) {
+            throw new Error("Unable to load bookings.");
+        }
+
+        allBookings = result;
+
+        updateStatistics();
+        displayBookings();
+
+    } catch (error) {
+
+        message.textContent =
+            "Unable to load bookings. Check the backend server.";
+
+        console.error(error);
+
+    }
+
+}
+
+function updateStatistics() {
+
+    const confirmed = allBookings.filter(
+        b => b.booking_status === "Confirmed"
+    );
+
+    const cancelled = allBookings.filter(
+        b => b.booking_status === "Cancelled"
+    );
+
+    const totalValue = confirmed.reduce(
+        (sum, b) => sum + Number(b.total_amount || 0),
+        0
+    );
+
+    document.getElementById("totalBookings").textContent =
+        allBookings.length;
+
+    document.getElementById("confirmedBookings").textContent =
+        confirmed.length;
+
+    document.getElementById("cancelledBookings").textContent =
+        cancelled.length;
+
+    document.getElementById("totalRevenue").textContent =
+        "₹" + totalValue.toLocaleString("en-IN");
+
+}
+
+function displayBookings() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const status = document.getElementById("statusFilter").value;
+
+    const table = document.getElementById("bookingTable");
+    const message = document.getElementById("message");
+
+    table.innerHTML = "";
+
+    const filtered = allBookings.filter(booking => {
+
+        const matchesSearch =
+            String(booking.booking_id).toLowerCase().includes(search) ||
+            String(booking.customer_name).toLowerCase().includes(search);
+
+        const matchesStatus =
+            status === "All" || booking.booking_status === status;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    if (filtered.length === 0) {
+        message.textContent = "No matching bookings found.";
+        return;
+    }
+
+    message.textContent = filtered.length + " booking(s) found.";
+
+    filtered.forEach(booking => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            booking.booking_id,
+            booking.customer_name,
+            booking.phone,
+            booking.vehicle_name,
+            booking.category,
+            booking.pickup_date
+                ? new Date(booking.pickup_date).toLocaleDateString("en-IN", {timeZone: "UTC"})
+                : "-",
+            booking.duration_hours + " hours",
+            "₹" + Number(booking.total_amount).toLocaleString("en-IN"),
+            booking.payment_method,
+            booking.booking_status
+        ];
+
+        values.forEach((value, index) => {
+
+            const cell = document.createElement("td");
+            cell.textContent = value ?? "-";
+
+            if (index === 9) {
+                cell.className =
+                    booking.booking_status === "Confirmed"
+                    ? "confirmed"
+                    : "cancelled";
+            }
+
+            row.appendChild(cell);
+
+        });
+
+        const actionCell = document.createElement("td");
+        const cancelButton = document.createElement("button");
+
+        cancelButton.className = "cancel";
+
+        if (booking.booking_status === "Confirmed") {
+
+            cancelButton.textContent = "Cancel";
+
+            cancelButton.addEventListener("click", () => {
+                cancelBooking(booking.booking_id);
+            });
+
+        } else {
+
+            cancelButton.textContent = "Cancelled";
+            cancelButton.disabled = true;
+
+        }
+
+        actionCell.appendChild(cancelButton);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+async function cancelBooking(bookingId) {
+
+    if (!confirm("Are you sure you want to cancel this booking?")) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/bookings/" +
+            encodeURIComponent(bookingId) + "/cancel",
+            {
+                method: "PATCH"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Cancellation failed.");
+        }
+
+        alert("Booking cancelled successfully!");
+
+        await loadBookings();
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+loadBookings();
+
+</script>
+
+</body>
+</html>

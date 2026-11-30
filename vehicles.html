@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREVO | Explore Vehicles</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #111820;
+            color: #F2F0EA;
+            font-family: Arial, sans-serif;
+        }
+
+        .vehicles-navbar {
+            min-height: 80px;
+            padding: 18px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #080D12;
+            border-bottom: 1px solid #303943;
+        }
+
+        .vehicles-logo {
+            color: #C5A46D;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .vehicles-navlinks {
+            display: flex;
+            gap: 28px;
+        }
+
+        .vehicles-navlinks a {
+            color: #F2F0EA;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .vehicles-navlinks a:hover {
+            color: #C5A46D;
+        }
+
+        .vehicles-heading {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .small-title {
+            color: #C5A46D;
+            letter-spacing: 4px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .vehicles-heading h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .vehicles-heading p {
+            color: #AEB7C0;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .vehicle-category {
+            padding: 30px 7% 55px;
+        }
+
+        .category-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #39434D;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .category-heading h2 {
+            font-size: 27px;
+        }
+
+        .category-heading span {
+            color: #C5A46D;
+            font-size: 14px;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .vehicle-card {
+            background: #202B35;
+            border: 1px solid #35414C;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-6px);
+            border-color: #C5A46D;
+        }
+
+        .vehicle-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background: #303943;
+        }
+
+        .vehicle-info {
+            padding: 19px;
+        }
+
+        .vehicle-brand {
+            color: #C5A46D;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .vehicle-info h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .vehicle-price {
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .vehicle-price span {
+            color: #AEB7C0;
+            font-size: 12px;
+        }
+
+        .details-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #C5A46D;
+            color: #111820;
+            padding: 11px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .details-button:hover {
+            background: #E0C18C;
+        }
+
+        .vehicles-footer {
+            text-align: center;
+            padding: 28px 15px;
+            background: #080D12;
+            color: #929DA7;
+            border-top: 1px solid #303943;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .vehicle-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .vehicles-navbar {
+                flex-direction: column;
+                gap: 17px;
+            }
+
+            .vehicles-navlinks {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .vehicles-heading h1 {
+                font-size: 32px;
+            }
+
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="vehicles-navbar">
+        <a href="index.html" class="vehicles-logo">AUREVO</a>
+
+        <nav class="vehicles-navlinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="why-choose-us.html">Why Choose Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="vehicles-heading">
+        <div class="small-title">EXPLORE OUR COLLECTION</div>
+        <h1>Find Your Perfect Ride</h1>
+        <p>
+            From everyday journeys to bigger adventures,
+            choose a vehicle that fits your needs.
+            Affordable rentals, made simple.
+        </p>
+    </section>
+
+    <!-- CARS -->
+    <section class="vehicle-category">
+        <div class="category-heading">
+            <h2>Cars</h2>
+            <span>Around ₹350 / hour</span>
+        </div>
+
+        <div class="vehicle-grid">
+
+            <div class="vehicle-card">
+                <img src="images/swift.png" alt="Maruti Suzuki Swift">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Maruti Suzuki</div>
+                    <h3>Swift</h3>
+                    <div class="vehicle-price">₹350 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Swift&amp;price=350&amp;category=Car">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/i10.png" alt="Hyundai Grand i10 Nios">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Hyundai</div>
+                    <h3>Grand i10 Nios</h3>
+                    <div class="vehicle-price">₹330 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Grand%20i10%20Nios&amp;price=330&amp;category=Car">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/tiago.png" alt="Tata Tiago">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Tata</div>
+                    <h3>Tiago</h3>
+                    <div class="vehicle-price">₹360 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Tiago&amp;price=360&amp;category=Car">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/kwid.png" alt="Renault Kwid">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Renault</div>
+                    <h3>Kwid</h3>
+                    <div class="vehicle-price">₹320 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Kwid&amp;price=320&amp;category=Car">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BIKES -->
+    <section class="vehicle-category">
+        <div class="category-heading">
+            <h2>Bikes</h2>
+            <span>Around ₹250 / hour</span>
+        </div>
+
+        <div class="vehicle-grid">
+
+            <div class="vehicle-card">
+                <img src="images/splendor.png" alt="Hero Splendor Plus">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Hero</div>
+                    <h3>Splendor Plus</h3>
+                    <div class="vehicle-price">₹220 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Splendor%20Plus&amp;price=220&amp;category=Bike">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/shine.png" alt="Honda Shine">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Honda</div>
+                    <h3>Shine</h3>
+                    <div class="vehicle-price">₹250 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Shine&amp;price=250&amp;category=Bike">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/pulsar.png" alt="Bajaj Pulsar 125">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Bajaj</div>
+                    <h3>Pulsar 125</h3>
+                    <div class="vehicle-price">₹270 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Pulsar%20125&amp;price=270&amp;category=Bike">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/apache.png" alt="TVS Apache RTR 160">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">TVS</div>
+                    <h3>Apache RTR 160</h3>
+                    <div class="vehicle-price">₹280 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Apache%20RTR%20160&amp;price=280&amp;category=Bike">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SCOOTERS -->
+    <section class="vehicle-category">
+        <div class="category-heading">
+            <h2>Scooters</h2>
+            <span>Around ₹200 / hour</span>
+        </div>
+
+        <div class="vehicle-grid">
+
+            <div class="vehicle-card">
+                <img src="images/activa.png" alt="Honda Activa 6G">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Honda</div>
+                    <h3>Activa 6G</h3>
+                    <div class="vehicle-price">₹200 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Activa%206G&amp;price=200&amp;category=Scooter">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/jupiter.png" alt="TVS Jupiter">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">TVS</div>
+                    <h3>Jupiter</h3>
+                    <div class="vehicle-price">₹210 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Jupiter&amp;price=210&amp;category=Scooter">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/access.png" alt="Suzuki Access 125">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Suzuki</div>
+                    <h3>Access 125</h3>
+                    <div class="vehicle-price">₹220 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Access%20125&amp;price=220&amp;category=Scooter">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="images/fascino.png" alt="Yamaha Fascino 125">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Yamaha</div>
+                    <h3>Fascino 125</h3>
+                    <div class="vehicle-price">₹190 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Fascino%20125&amp;price=190&amp;category=Scooter">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- TRUCKS: ORIGINAL ONLINE IMAGES RETAINED -->
+    <section class="vehicle-category">
+        <div class="category-heading">
+            <h2>Trucks</h2>
+            <span>Around ₹700 / hour</span>
+        </div>
+
+        <div class="vehicle-grid">
+
+            <div class="vehicle-card">
+                <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700" alt="Tata 407">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Tata</div>
+                    <h3>407</h3>
+                    <div class="vehicle-price">₹650 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Tata%20407&amp;price=650&amp;category=Truck">View Details</a>
+                </div>
+            </div>
+
+            <div class="vehicle-card">
+                <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=700" alt="Ashok Leyland Dost">
+                <div class="vehicle-info">
+                    <div class="vehicle-brand">Ashok Leyland</div>
+                    <h3>Dost</h3>
+                    <div class="vehicle-price">₹750 <span>/ hour</span></div>
+                    <a class="details-button" href="vehicle-details.html?vehicle=Ashok%20Leyland%20Dost&amp;price=750&amp;category=Truck">View Details</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="vehicles-footer">
+        © 2026 AUREVO. Your Journey. Your Way.
+    </footer>
+
+</body>
+</html>
